@@ -1,0 +1,68 @@
+.cardBackground{
+    background-color: #250246;
+    color: #ffffff;
+    padding: 20px;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2vh;
+    width: 350px;
+    height: 650px;
+    transition: all 200ms ease-in-out;
+    margin-top: 80px;
+}
+
+.cardImage{
+    border-radius: 0px;
+    width: 100%;
+    height: 100%;
+    min-height: 400px;
+    max-height: 400px;
+    object-fit: contain;
+    z-index: 0;
+    transition: transform 0.6s;
+
+}
+
+.cardImage:hover{
+    transform: scale(1.4);
+}
+
+.cardBackground:hover .cardImage{
+    border-radius: 10px;
+    filter: grayscale(0);
+}
+
+.cardBackground:hover{
+    -webkit-box-shadow: 4px -4px 15px 0px #FF1F1F, 12px -11px 7px 0px #FF9376, 20px -5px 7px 0px #FFE264, 20px 6px 7px 0px #F6FF33, 13px 12px 17px 0px #FF9527, 2px 17px 17px 0px #FF0000, -9px 21px 18px 0px #FFF212, -9px 6px 11px 0px #FF0808, -11px -9px 11px 0px #FFFA17, -11px -9px 11px 0px #FFFA17, -7px 5px 15px 5px rgba(255,247,148,0); 
+box-shadow: 4px -4px 15px 0px #FF1F1F, 12px -11px 7px 0px #FF9376, 20px -5px 7px 0px #FFE264, 20px 6px 7px 0px #F6FF33, 13px 12px 17px 0px #FF9527, 2px 17px 17px 0px #FF0000, -9px 21px 18px 0px #FFF212, -9px 6px 11px 0px #FF0808, -11px -9px 11px 0px #FFFA17, -11px -9px 11px 0px #FFFA17, -7px 5px 15px 5px rgba(255,247,148,0);
+}
+
+.cardTitle{
+    font-size: 26px;
+    letter-spacing: 2px;
+    font-weight: 900;
+    text-shadow: 0px 3px 20px #f3db05;
+    width: 100%;
+    text-align: center;
+}
+
+.cardText{
+    width: 100%;
+    text-align: center;
+    color: #ff8800;
+    font-size: 22px;
+}
+
+.cardText2{
+    width: 100%;
+    text-align: center;
+    color: #ff8800;
+    font-size: 22px;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+
