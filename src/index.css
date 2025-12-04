@@ -30,7 +30,7 @@ input{
 /* agora serve para o desktop */
 @media (width >= 768px){
     body{
-        background-image: url('/wallpaperpc.gif');
+        background-image: url('/wallpaperpc.jpg');
     }
     input{
         width: 300px;

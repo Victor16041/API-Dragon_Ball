@@ -10,11 +10,27 @@ function App() {
   const [error, setError] = useState(false)
 
   useEffect(() => {
-    api.get(`?race=${searchName}&page=${searchPage}`).then((response) => {
-         setError(false)
-      setData(response.data.items)
-      console.log(response.data.items.transformations)
-    }).catch((error) => {
+    api.get(`?page=${searchPage}`)
+    .then(async (response) => {
+      setError(false)
+
+      const personagens = response.data.items
+
+      const personagensCompletos = await Promise.all(
+        personagens.map(async (p) => {
+          const res = await api.get(`/${p.id}`)
+          return res.data
+        })
+      )
+
+      setData(personagensCompletos)
+
+      personagensCompletos.forEach((x) => {
+        console.log(x.name, x.transformations)
+      })
+
+    })
+    .catch((error) => {
       console.error("NÃO FOI POSSÍVEL ACESSAR API", error)
       setError(true)
     })
@@ -27,18 +43,17 @@ function App() {
       <main>
         <div style={{display: "flex",flexWrap: "wrap", gap: "5px", alignItems: "center", justifyContent: "center"}}>
           <input type="text" value={searchPage} onChange={(e) => setSearchPage(e.target.value)} placeholder='1/6'/>
-
         </div>
      
         <div className={s.wrapCards}>
           {data.map((item, index) => {
             return(
               <div key={index}>
-                  <Card image={item.image} name={item.name} race={item.race} gender={item.gender} maxKi={item.maxKi} description={item.description} trans={item.transformations}/>
+                <Card image={item.image} name={item.name} race={item.race} gender={item.gender} maxKi={item.maxKi} description={item.description} trans={item.transformations}
+                />
               </div>
             )
           })}
-
         </div>
       </main>
     </>
